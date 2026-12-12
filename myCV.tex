@@ -19,6 +19,7 @@
     backend=biber,
     natbib,
     style=ieee,
+    url=false,
     defernumbers=true,
     maxbibnames=999, % Prints all authors in the bibliography
     minbibnames=999  % Prevents truncation fallback
@@ -98,7 +99,7 @@
 %-------------------------------------------
 %%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% add your works to the list and strip them of the "urldate" field to prevent the printing of "date accessed"
+% add your works to the list and strip them of the "urldate" and "url" field to prevent the printing of "date accessed"
 \addbibresource{./MyWork.bib}
 \DeclareSourcemap{
   \maps[datatype=bibtex]{
