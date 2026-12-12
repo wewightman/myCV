@@ -1,0 +1,280 @@
+%-------------------------
+% Academic CV in Latex
+% Author: Wren Wightman
+% Modified from original author's (Vidushi Wahal) template
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage{setspace}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[pdftex]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[
+    backend=biber,
+    natbib,
+    style=ieee,
+    defernumbers=true,
+    maxbibnames=999, % Prints all authors in the bibliography
+    minbibnames=999  % Prevents truncation fallback
+]{biblatex}
+\usepackage{xstring}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1: }{#2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% macro to bold and underline your last name in the "works" section
+\newcommand{\lastnameVariable}{Wightman}
+
+\renewbibmacro*{name:given-family}[4]{%
+    \usebibmacro{name:delim}{#2#3#1}%
+    \usebibmacro{name:hook}{#2#3#1}%
+    \IfStrEq{#1}{\lastnameVariable}
+    {\textbf{\underline{%
+        \ifdefvoid{#2}{}{\mkbibnamegiven{#2}\isdot\bibnamedelimd}%
+        \ifdefvoid{#3}{}{\mkbibnameprefix{#3}\isdot\bibnamedelimd}%
+        \mkbibnamefamily{#1}\isdot
+        \ifdefvoid{#4}{}{\bibnamedelimd\mkbibnamesuffix{#4}\isdot}%
+    }}}
+    {%
+        \ifdefvoid{#2}{}{\mkbibnamegiven{#2}\isdot\bibnamedelimd}%
+        \ifdefvoid{#3}{}{\mkbibnameprefix{#3}\isdot\bibnamedelimd}%
+        \mkbibnamefamily{#1}\isdot
+        \ifdefvoid{#4}{}{\bibnamedelimd\mkbibnamesuffix{#4}\isdot}%
+    }%
+}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% add your works to the list and strip them of the "urldate" field to prevent the printing of "date accessed"
+\addbibresource{./MyWork.bib}
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldset=urldate, null]
+    }
+  }
+}
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{{\Large Wren E. Wightman}} & Email : \href{mailto:wren.wightman@gmail.com}{wren.wightman@gmail.com}\\
+\end{tabular*}
+
+
+
+%-----------EDUCATION-----------------
+\section{Education}
+    \resumeSubHeadingListStart
+        \resumeSubheading
+            {Duke University}{Durham, NC, USA}
+            {Ph.D. in Biomedical Engineering -- Advisor: Dr. Kathryn Nightingale}{Fall 2021 -- Current}
+        \resumeSubheading
+            {Duke University}{Durham, NC, USA}
+            {Masters of Science in Biomedical Engineering -- Advisor: Dr. Kathryn Nightingale}{Fall 2021 -- Fall 2024}
+        \resumeSubheading
+        {University of Wisconsin - Madison}{Madison, WI, USA}
+        {Bachelor of Science in Biomedical Engineering, Minor Computer science - with distinction}{Fall 2017 -- Spring 2021}
+    \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------------
+\section{Research Experience}
+    \resumeSubHeadingListStart
+        \resumeSubheading
+            {Duke University}{Durham, NC, USA}
+            {Graduate Research Assistant}{Fall 2021 -- Current}
+            \resumeItemListStart
+                \resumeItem{Summer 2022 -- Current}
+                    {\textit{Advisor -- Dr. Kathryn Nightingale}}
+                \resumeItem{Fall 2021 -- Summer 2022}
+                    {\textit{Advisor -- Dr. Junjie Yao}}  
+            \resumeItemListEnd
+
+        \resumeSubheading
+            {University of Wisconsin - Madison}{Madison, WI, USA}
+            {Undergraduate Research Assistant}{Spring 2017 -- Spring 2021}
+            \resumeItemListStart
+                \resumeItem{Summer 2017 -- Spring 2021}
+                    {\textit{Advisor -- Dr. David Beebe}}
+                \resumeItem{Fall 2020 -- Spring 2021}
+                    {\textit{Advisor -- Dr. Chu Ma}}  
+            \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------Awards and Honors-----------------
+\section{Awards and Honors}
+    \resumeSubHeadingListStart
+        \resumeSubheading
+            {NSF-Graduate Research Fellowship - Honorable mention}{Duke Univeristy}
+            {"Tracing the distribution of key components in microbial culture using label-free photoacoustic imaging"}{Spring 2022}
+        \resumeSubheading
+            {Pratt Gardner Fellowship}{Duke Univeristy}
+            {Personal and discretionary funds to attract promising Ph.D. program applicants}{Spring 2022}
+        \resumeSubheading
+            {Dean's Honor List}{University of Wisconsin - Madison}
+            {GPA higher than 3.5/4.0 every semester}{Fall 2017 -- Spring 2021}
+        \resumeSubheading
+            {Dean's Engineering Undergraduate Scholarship}{University of Wisconsin - Madison}
+            {First year engineering student scholarships}{Fall 2020 -- Spring 2021}
+        \resumeSubheading
+            {Gilbert and Genevieve Buske Scholarship}{University of Wisconsin - Madison}
+            {First year engineering student scholarships}{Fall 2020 -- Spring 2021}
+        \resumeSubheading
+            {Summer Academic Scholarships}{University of Wisconsin - Madison}
+            {Scholarships to fund summer session attendance}{Summer 2018, 2019, and 2020}
+    \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------------
+\section{Teaching Experience}
+    \resumeSubHeadingListStart
+        \resumeSubheading
+            {Duke University}{Durham, NC, USA}
+            {Graduate Teaching Assistant}{Fall 2022 -- Fall 2023}
+            \resumeItemListStart
+                \resumeItem{Fall 2023}
+                    {Introduction to Biomedical Instrumentation (BME 354) with Dr. Kathryn Nightingale}
+                \resumeItem{Fall 2022}
+                    {Introduction to Biomedical Instrumentation (BME 354) with Dr. Kathryn Nightingale}
+            \resumeItemListEnd
+
+        \resumeSubheading
+            {University of Wisconsin - Madison}{Madison, WI, USA}
+            {Undergraduate Teaching Assistant}{Fall 2020 -- Spring 2021}
+            \resumeItemListStart
+                \resumeItem{Spring 2021}
+                    {Signals and Systems (ECE 330) with Dr. Bernard Lesieutre}
+                \resumeItem{Fall 2020}
+                    {Signals and Systems (ECE 330) with Dr. Chu Ma}  
+            \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------Reviewer for Scientific Jourrnals-----------------
+\section{Peer Reviewer for Scientific Journals}
+    Ultrasound in Medicine and Biology, IEEE Transactions on Ultrasonics
+
+%-----------Research related skillsets-----------------
+\section{Current Research Skill Set}
+    \resumeItemListStart
+        \resumeItem{Programming}
+            {Python, C, CUDA, MATLAB, Lava}
+        \resumeItem{High-Performance Computing}
+            {GPU acceleration, SLURM, very-large-scale parallel computing}
+        \resumeItem{Clinical trails and medical translation}
+            {running and implementing clinical and volunteer trials of medical imaging technologies to quantify the properties of skeletal muscle \textit{in vivo}}
+        \resumeItem{Ultrasonic system design}
+            {Verasonics ultrasound research system sequencing and data processing}
+        \resumeItem{Acoustic Output Characterization}
+            {measuring acoustic output of custom ARFI-SWEI sequences per IEC specifications to meet FDA guidelines}
+        \resumeItem{Beamforming}
+            {custom high-performance acoustic beamforming software, invention and development of shear wave beamforming technology}
+        \resumeItem{Modeling acoustic wave propagation}
+            {Field II, k-wave, custom Rayleigh integral simulations}
+        \resumeItem{Modeling shear wave propagation}
+            {k-wave, LS-DYNA, custom analytic Green's functions in anisotropic media, custom finite difference methods}
+    \resumeItemListEnd
+
+
+\section{Patents and Intellectual Property}
+\normalbaselines
+\begin{singlespace}
+    \begin{refsection}[MyWork.bib]
+        \nocite{*}
+        \begin{refcontext}[sorting=ydnt]
+            % \makeatletter
+            % \numdef\blx@maxbibnames{999}
+            % \numdef\blx@minbibnames{999}
+            % \makeatother
+
+            
+            \printbibliography[type=patent, heading=none, resetnumbers=true]
+        \end{refcontext}
+    \end{refsection}
+\end{singlespace}
+
+\section{Peer-Reviewed Journal Publications}
+\normalbaselines
+\begin{singlespace}
+    \begin{refsection}[MyWork.bib]
+        \nocite{*}
+        \begin{refcontext}[sorting=ydnt]
+            \printbibliography[type=article, heading=none, resetnumbers=true]
+        \end{refcontext}
+    \end{refsection}
+\end{singlespace}
+
+\section{Conference Proceedings Papers}
+\begin{singlespace}
+    \begin{refsection}[MyWork.bib]
+        \nocite{*}
+        \begin{refcontext}[sorting=ydnt]
+            \printbibliography[type=inproceedings, heading=none, resetnumbers=true]
+        \end{refcontext}
+    \end{refsection}
+\end{singlespace}
+
+\section{Conference Presentations - Lecture or Poster}
+\begin{singlespace}
+    \begin{refsection}[MyWork.bib]
+        \nocite{*}
+        \begin{refcontext}[sorting=ydnt]
+            \printbibliography[type=unpublished, heading=none, resetnumbers=true]
+        \end{refcontext}
+    \end{refsection}
+\end{singlespace}
+
+% %-----------EXPERIENCE---
+\end{document}
